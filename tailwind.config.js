@@ -8,6 +8,7 @@ export default {
       sm: '761px',
       md: '901px',
       lg: '921px',
+      xl: '1280px',
     },
     // Les couleurs pointent vers des variables CSS : leurs valeurs (mode clair ET mode sombre)
     // sont définies dans src/styles/base.css. Changer une couleur = la changer là-bas.

@@ -69,7 +69,7 @@ export default function Showcase({ project }) {
           </div>
         </div>
       )}
-      {mode === 'hover' && <span className="sc-hint">survolez pour parcourir le site ↓</span>}
+      {mode === 'hover' && <span className="sc-hint">Survolez pour parcourir le site</span>}
     </div>
   )
 }

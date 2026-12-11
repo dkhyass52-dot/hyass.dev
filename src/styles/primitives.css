@@ -53,6 +53,9 @@
 
   /* ---- étiquettes ---- */
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  /* logo + nom d'une technologie (TechLogo.jsx) */
+  .tech { display: inline-flex; align-items: center; gap: .4rem; }
+  .tl { flex-shrink: 0; display: block; }
   .tag { font-size: .8rem; padding: .28rem .7rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink-2); white-space: nowrap; background: var(--paper); }
 
   /* ---- barre de progression en haut de page ---- */

@@ -11,9 +11,12 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 import { ToastProvider } from './components/ui'
-import { gsap, ScrollTrigger, finePointer, on, reduceMotion, scrollToHash, timers } from './lib/motion'
+import { gsap, ScrollTrigger, finePointer, on, reduceMotion, scrollToHash, startSmoothScroll, timers } from './lib/motion'
 
 export default function App() {
+  // Défilement fluide avec inertie.
+  useEffect(() => startSmoothScroll(), [])
+
   // Liens d'ancre (#projets…) : défilement doux qui tient compte du menu.
   useEffect(() => {
     const onClick = (e) => {

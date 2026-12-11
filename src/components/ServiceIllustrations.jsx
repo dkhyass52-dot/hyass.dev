@@ -56,7 +56,27 @@ const Ship = () => (
   </svg>
 )
 
-const illustrations = { front: Front, back: Back, ship: Ship }
+const Motion = () => (
+  <svg viewBox="0 0 240 140" className="ill" aria-hidden="true">
+    <rect x="92" y="8" width="56" height="100" rx="9" className="ln0" />
+    <rect x="111" y="13" width="18" height="4" rx="2" className="dt" />
+    <rect pathLength="1" x="100" y="26" width="40" height="30" rx="4" className="b b1" />
+    <path d="M115 34v14l12-7z" className="play" />
+    <rect pathLength="1" x="100" y="62" width="34" height="6" rx="3" className="b b2" />
+    <rect pathLength="1" x="100" y="72" width="24" height="6" rx="3" className="b b3" />
+    <rect pathLength="1" x="100" y="86" width="40" height="12" rx="6" className="b b4 acc" />
+    <rect x="34" y="118" width="172" height="10" rx="3" className="trk" />
+    <rect x="36" y="120" width="46" height="6" rx="2" className="clip" />
+    <rect x="86" y="120" width="64" height="6" rx="2" className="clip c2" />
+    <rect x="154" y="120" width="50" height="6" rx="2" className="clip" />
+    <g className="head">
+      <path d="M36 114v18" className="ln1s" />
+      <path d="M32 112h8l-4 5z" className="hd" />
+    </g>
+  </svg>
+)
+
+const illustrations = { front: Front, back: Back, ship: Ship, motion: Motion }
 
 export default function ServiceIllustration({ name }) {
   const Ill = illustrations[name] || Front

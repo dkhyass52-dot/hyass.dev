@@ -26,7 +26,8 @@
   .sc-auto.is-ready .sc-view img { animation: sc-scroll calc(var(--dur) * 2.2) ease-in-out infinite alternate; }
   .sc-manual .sc-view { overflow-y: auto; overscroll-behavior: contain; }
 
-  .sc-hint { position: absolute; left: 2px; bottom: 0; font-family: var(--hand); font-weight: 600; font-size: 1.3rem; color: var(--pen); transform: rotate(-2deg); transition: opacity .3s; pointer-events: none; }
+  .sc-hint { position: absolute; left: 0; bottom: .4rem; display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 500; color: var(--ink-3); transition: opacity .3s; pointer-events: none; }
+  .sc-hint::before { content: ""; width: 18px; height: 1px; background: currentColor; }
   .sc-hover:hover .sc-hint { opacity: 0; }
 
   /* apparition quand le projet s'ouvre */

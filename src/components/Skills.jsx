@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { headings, skills } from '../data/site'
 import { gsap, reduceMotion } from '../lib/motion'
 import { SectionHead } from './ui'
+import TechLogo from './TechLogo'
 
 export default function Skills() {
   const grid = useRef(null)
@@ -25,7 +26,10 @@ export default function Skills() {
             <ul>
               {group.items.map((item) => (
                 <li key={item}>
-                  <span>{item}</span>
+                  <span>
+                    <TechLogo name={item} size={22} decorative />
+                    {item}
+                  </span>
                 </li>
               ))}
             </ul>

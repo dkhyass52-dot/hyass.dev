@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { projects } from '../data/projects'
 import { headings } from '../data/site'
 import { ScrollTrigger, canPreview, reduceMotion } from '../lib/motion'
-import { Arrow, LinkButton, Note, Plus, SectionHead } from './ui'
+import { Arrow, LinkButton, Plus, SectionHead } from './ui'
 import ProjectVisual from './Mockups'
 import Showcase from './Showcase'
+import TechLogo, { Tech, hasLogo } from './TechLogo'
 
 export default function Projects() {
   const [open, setOpen] = useState(0) // le premier projet est ouvert au départ
@@ -26,7 +27,12 @@ export default function Projects() {
     <section className="sec wrap pt-0" id="projets">
       <SectionHead label="Projets">{headings.projects}</SectionHead>
       <div className="relative">
-        <Note className="pj-note">{headings.projectsNote}</Note>
+        <div className="pj-meta">
+          <span>
+            ({String(projects.length).padStart(2, '0')}) Projets sélectionnés
+          </span>
+          <span>{headings.projectsNote}</span>
+        </div>
         <div className="pj-list border-t border-ink">
           {projects.map((p, i) => (
             <ProjectRow
@@ -67,7 +73,19 @@ function ProjectRow({ project: p, index, open, onToggle, onHover }) {
         <span className="n">{String(index + 1).padStart(2, '0')}</span>
         <h3>{p.name}</h3>
         <span className="k">{p.kind}</span>
-        <span className="s">{p.stack.join(' · ') || ' '}</span>
+        <span className="s">
+          {p.stack.map((t) =>
+            hasLogo(t) ? (
+              <span key={t} className="s-logo" title={t}>
+                <TechLogo name={t} size={20} />
+              </span>
+            ) : (
+              <span key={t} className="s-txt">
+                {t}
+              </span>
+            ),
+          )}
+        </span>
         <span className="plus" aria-hidden="true">
           <Plus />
         </span>
@@ -77,16 +95,26 @@ function ProjectRow({ project: p, index, open, onToggle, onHover }) {
           <div className="pj-inner">
             <div>{p.pages ? seen && <Showcase project={p} /> : <ProjectVisual project={p} />}</div>
             <div>
+              <p className="pj-kind">{p.kind}</p>
               <p className="desc">{p.description}</p>
               <dl>
-                <dt>Type</dt>
-                <dd>{p.kind}</dd>
-                {p.stack.length > 0 && (
-                  <>
-                    <dt>Technologies</dt>
-                    <dd>{p.stack.join(', ')}</dd>
-                  </>
-                )}
+                <div>
+                  <dt>Technologies</dt>
+                  <dd className="techs">
+                    {p.stack.map((t) => (
+                      <Tech key={t} name={t} size={16} />
+                    ))}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Statut</dt>
+                  <dd>
+                    <span className={`pj-state ${p.live ? 'live' : ''}`}>
+                      <i aria-hidden="true" />
+                      {p.live ? 'En ligne' : 'En développement'}
+                    </span>
+                  </dd>
+                </div>
               </dl>
               <div className="pj-links">
                 {p.demo !== null && (
@@ -121,10 +149,15 @@ function Preview({ index }) {
     let ty = 0
     let x = 0
     let y = 0
-    let raf
+    let raf = 0
+    let idle = 0
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(loop)
+    }
     const onMove = (e) => {
       tx = e.clientX + 200
       ty = e.clientY
+      if (active.current) start()
     }
     const loop = () => {
       const nx = x + (tx - x) * 0.12
@@ -135,10 +168,12 @@ function Preview({ index }) {
         const tilt = Math.max(-8, Math.min(8, vx * 0.35))
         box.current.style.transform = `translate(${x - 180}px,${y - 124}px) rotate(${tilt}deg) scale(${active.current ? 1 : 0.85})`
       }
-      raf = requestAnimationFrame(loop)
+      // Rien à afficher et l'aperçu est arrivé à sa place : la boucle s'arrête (elle reprend au prochain survol).
+      idle = !active.current && Math.abs(tx - x) < 0.5 && Math.abs(ty - y) < 0.5 ? idle + 1 : 0
+      raf = idle > 30 ? 0 : requestAnimationFrame(loop)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
-    raf = requestAnimationFrame(loop)
+    start()
     return () => {
       window.removeEventListener('pointermove', onMove)
       cancelAnimationFrame(raf)

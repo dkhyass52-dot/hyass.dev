@@ -1,43 +1,26 @@
 import { useEffect, useRef } from 'react'
 import { about, site } from '../data/site'
-import { gsap, ScrollTrigger, on, reduceMotion, timers } from '../lib/motion'
-import { Note, PenCheck } from './ui'
+import { gsap, ScrollTrigger, reduceMotion } from '../lib/motion'
+import { Arrow, LinkButton } from './ui'
 import portrait from '../assets/images/portrait.jpg'
 
-/** Une phrase découpée en mots ; le passage surligné reste un seul bloc. */
-function Statement({ parts }) {
-  return (
-    <p className="about-text fade">
-      {parts.map((part, i) =>
-        typeof part === 'string' ? (
-          part
-            .split(/(\s+)/)
-            .filter(Boolean)
-            .map((w, k) => (/^\s+$/.test(w) ? w : <span key={`${i}-${k}`} className="w">{w}</span>))
-        ) : (
-          <span key={i} className={`mark ${part.color || ''} w`}>
-            {part.mark}
-          </span>
-        ),
-      )}
-    </p>
-  )
-}
-
+/**
+ * À propos : une grande phrase qui s'allume au fil de la lecture,
+ * puis le portrait, la présentation, les chiffres, le parcours et la façon de travailler.
+ */
 export default function About() {
   const root = useRef(null)
 
   useEffect(() => {
     if (reduceMotion) return
     const el = root.current
-    const t = timers()
     const ctx = gsap.context(() => {
-      // Les mots s'allument au fil de la lecture.
-      const words = [...el.querySelectorAll('.about-text .w')]
+      // Les mots de la grande phrase s'allument au fil du défilement.
+      const words = [...el.querySelectorAll('.ab-statement .w')]
       ScrollTrigger.create({
-        trigger: el.querySelector('.about-body'),
-        start: 'top 75%',
-        end: 'center 45%',
+        trigger: el.querySelector('.ab-statement'),
+        start: 'top 80%',
+        end: 'bottom 45%',
         scrub: true,
         onUpdate: (s) => {
           const n = Math.round(s.progress * words.length)
@@ -45,116 +28,124 @@ export default function About() {
         },
       })
 
-      // Les cartes montent l'une après l'autre ; les coches se dessinent, les chiffres comptent.
-      ScrollTrigger.batch(el.querySelectorAll('.tile'), {
-        start: 'top 90%',
-        once: true,
-        onEnter: (tiles) =>
-          tiles.forEach((tile, i) =>
-            t.later(() => {
-              on(tile)
-              tile.querySelectorAll('.pen').forEach((p) => t.later(() => on(p), 300))
-              tile.querySelectorAll('.count').forEach((c) =>
-                gsap.from(c, { textContent: 0, duration: 1.4, ease: 'power2.out', snap: { textContent: 1 }, delay: 0.3 }),
-              )
-            }, i * 110),
-          ),
+      // Le portrait se découvre doucement.
+      gsap.fromTo(
+        '.ab-photo img',
+        { scale: 1.12, clipPath: 'inset(12% 0 0 0 round 22px)' },
+        { scale: 1, clipPath: 'inset(0% 0 0 0 round 22px)', duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.ab-photo', start: 'top 85%' } },
+      )
+
+      // Les chiffres comptent depuis zéro.
+      el.querySelectorAll('.ab-stats .count').forEach((c) =>
+        gsap.from(c, { textContent: 0, duration: 1.4, ease: 'power2.out', snap: { textContent: 1 }, scrollTrigger: { trigger: c, start: 'top 90%' } }),
+      )
+
+      // Les lignes du parcours et les points forts arrivent l'un après l'autre.
+      gsap.from('.ab-path li, .ab-values li', {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.ab-path', start: 'top 85%' },
       })
     }, el)
-    return () => {
-      t.clear()
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [])
 
   return (
     <section className="sec wrap" id="apropos" ref={root}>
-      <div className="about-body grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
-        <div className="about-side">
-          <p className="label">À propos</p>
-          <Note>{about.note}</Note>
-        </div>
-        <div>
-          {about.statements.map((parts, i) => (
-            <Statement key={i} parts={parts} />
-          ))}
-        </div>
+      {/* La grande phrase */}
+      <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
+        <p className="label sm:pt-[.7rem]">À propos</p>
+        <p className="ab-statement">
+          {about.statement
+            .split(/(\s+)/)
+            .filter(Boolean)
+            .map((w, i) => (/^\s+$/.test(w) ? w : <span key={i} className="w">{w}</span>))}
+        </p>
       </div>
 
-      <div className="bento">
-        <figure className="tile t-portrait">
-          <img src={portrait} alt={about.photoAlt} loading="lazy" />
-          <span className="t-status">
-            <i className="dot" />
-            {about.status}
-          </span>
-          <figcaption className="t-id">
-            <div>
-              <b>{site.name}</b>
-              <span>{site.role}</span>
-            </div>
-            <a href="#contact" className="t-go" aria-label="Me contacter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </a>
+      <div className="ab-grid">
+        {/* Portrait */}
+        <figure className="ab-photo">
+          <div className="ab-frame">
+            <img src={portrait} alt={about.photoAlt} loading="lazy" decoding="async" />
+          </div>
+          <figcaption>
+            <b>{site.name}</b>
+            <span>
+              {site.role} · {site.location}
+            </span>
+            <span className="ab-status">
+              <i aria-hidden="true" />
+              {about.status}
+            </span>
           </figcaption>
         </figure>
 
-        <div className="tile t-intro">
-          <p className="label">Mon rôle</p>
-          <p className="lead">{about.role}</p>
-          <div className="stats">
+        <div className="ab-content">
+          {/* Présentation */}
+          <div className="ab-bio">
+            {about.bio.map((p) => (
+              <p key={p.slice(0, 20)} className="fade">
+                {p}
+              </p>
+            ))}
+          </div>
+
+          {/* Chiffres */}
+          <dl className="ab-stats fade">
             {about.stats.map((s) => (
               <div key={s.label}>
-                <b>
+                <dt>{s.label}</dt>
+                <dd>
                   {s.value > 1 ? <span className="count">{s.value}</span> : s.value}
                   {s.suffix}
-                </b>
-                <span>{s.label}</span>
+                </dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
 
-        <div className="tile t-stack">
-          <p className="label">Ma stack</p>
-          <div className="pills">
-            {about.stack.map((tech, i) => (
-              <span key={tech.name} style={{ '--k': tech.color, '--i': i }}>
-                {tech.name}
-              </span>
-            ))}
-          </div>
-          <p className="sub">{about.stackNote}</p>
-        </div>
-
-        <div className="tile t-place">
-          <span className="rings" aria-hidden="true" />
-          <span className="pin" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-          </span>
+          {/* Parcours */}
           <div>
-            <p className="label">Basé à</p>
-            <b>{site.city}</b>
-            <span className="country">{site.location.split(', ')[1]}</span>
+            <p className="label ab-sub">Parcours</p>
+            <ol className="ab-path">
+              {about.path.map((p) => (
+                <li key={p.what}>
+                  <span className="when">{p.when}</span>
+                  <div>
+                    <b>{p.what}</b>
+                    <span>{p.where}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Façon de travailler */}
+          <div>
+            <p className="label ab-sub">Ma façon de travailler</p>
+            <ol className="ab-values">
+              {about.values.map((v, i) => (
+                <li key={v.title}>
+                  <span className="n">{String(i + 1).padStart(2, '0')}</span>
+                  <b>{v.title}</b>
+                  <p>{v.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="ab-ctas">
+            <LinkButton href={site.links.cv} newTab className="btn btn-ink" missing="CV à ajouter dans src/data/site.js (links.cv)">
+              Télécharger mon CV <Arrow />
+            </LinkButton>
+            <a href="#contact" className="btn btn-line">
+              Me contacter
+            </a>
           </div>
         </div>
-
-        {about.values.map((v) => (
-          <div key={v.title} className={`tile t-value ${v.tone}`}>
-            <span className="tick">
-              <PenCheck />
-            </span>
-            <div>
-              <b>{v.title}</b>
-              <p>{v.text}</p>
-            </div>
-          </div>
-        ))}
       </div>
     </section>
   )

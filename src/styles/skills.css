@@ -11,7 +11,7 @@
   .sk ul { display: grid; gap: .15rem; }
   .sk li { font-size: 1.45rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.35; transition: color .35s; cursor: default; width: fit-content; }
   /* le décalage au survol se fait sur le texte, pour ne pas gêner l'animation d'entrée (GSAP) posée sur <li> */
-  .sk li span { display: inline-block; transition: transform .35s var(--ease); }
+  .sk li span { display: inline-flex; align-items: center; gap: .6rem; transition: transform .35s var(--ease); }
   .sk li:hover { color: var(--kc); }
   .sk li:hover span { transform: translateX(8px); }
 

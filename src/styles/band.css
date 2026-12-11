@@ -1,22 +1,13 @@
-/* Deux bandeaux croisés qui défilent (le bleu devant, le jaune derrière). */
+/* Deux rangées parallèles de logos qui défilent en sens inverse, sans fond, fondues sur les bords. */
 @layer components {
-  .bands { position: relative; height: clamp(200px, 17vw, 250px); margin-top: clamp(1rem, 3vw, 2rem); overflow: hidden; }
-  .band { position: absolute; left: -6vw; right: -6vw; top: 50%; overflow: hidden; padding-block: 1.15rem; box-shadow: 0 18px 40px -26px rgba(20, 24, 26, .55); }
-  .band.front { background: var(--blue); color: #fff; transform: translateY(-50%) rotate(-3deg); z-index: 2; }
-  .band.back { background: var(--sun); color: #14181A; transform: translateY(-50%) rotate(3.2deg); padding-block: .8rem; }
-
+  .bands { display: grid; gap: clamp(1.6rem, 3vw, 2.6rem); padding-block: clamp(2.5rem, 6vw, 4.5rem); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .band { overflow: hidden; }
   .band-row { display: flex; align-items: center; width: max-content; will-change: transform; }
-  .band-row span { font-size: clamp(2rem, 5.4vw, 4.6rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; padding-inline: 1.5rem; white-space: nowrap; }
-  .band.front .band-row span.hollow { color: transparent; -webkit-text-stroke: 1.5px #fff; }
-  .band.back .band-row span { font-size: clamp(1.15rem, 2.6vw, 2.1rem); letter-spacing: -.02em; padding-inline: 1.1rem; }
 
-  .band .star { width: clamp(28px, 4vw, 46px); height: auto; flex: none; animation: spin 8s linear infinite; }
-  .band .star path { fill: none; stroke: var(--sun); stroke-width: 3; stroke-linecap: round; }
-  .band.back .star { width: clamp(18px, 2.4vw, 28px); }
-  .band.back .star path { stroke: var(--orange); }
-
-  @media (max-width: 760px) {
-    .band.back { top: 31%; transform: translateY(-50%) rotate(4deg); }
-    .band.front { top: 64%; transform: translateY(-50%) rotate(-4deg); }
-  }
+  /* les logos, à leurs vraies couleurs (les logos noirs prennent la couleur du texte, pour le mode sombre) */
+  .band .bl { display: inline-flex; align-items: center; padding-inline: clamp(1.6rem, 3.6vw, 3.2rem); color: var(--ink); }
+  .band .bl .tl { width: clamp(38px, 4.4vw, 58px); height: auto; aspect-ratio: 1; transition: transform .4s var(--ease); }
+  .band .bl:hover .tl { transform: scale(1.18); }
 }

@@ -1,9 +1,13 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export { gsap, ScrollTrigger }
+
+/** Le défilement doux (Lenis), créé par startSmoothScroll(). null si désactivé. */
+export let lenis = null
 
 // Préférences de l'appareil, lues une seule fois au chargement.
 const mq = (q) => typeof window !== 'undefined' && window.matchMedia(q).matches
@@ -29,6 +33,25 @@ export function timers() {
   }
 }
 
+/**
+ * Défilement fluide avec inertie (souris et pavé tactile). Sur téléphone, le défilement natif est gardé :
+ * il est déjà fluide et l'utilisateur y est habitué. Lenis est piloté par l'horloge de GSAP,
+ * pour que les animations au défilement (ScrollTrigger) restent parfaitement synchronisées.
+ */
+export function startSmoothScroll() {
+  if (reduceMotion || lenis) return () => {}
+  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
+  lenis.on('scroll', ScrollTrigger.update)
+  const tick = (time) => lenis.raf(time * 1000)
+  gsap.ticker.add(tick)
+  gsap.ticker.lagSmoothing(0)
+  return () => {
+    gsap.ticker.remove(tick)
+    lenis.destroy()
+    lenis = null
+  }
+}
+
 /** Défilement doux vers une ancre (#projets…), en tenant compte du menu fixe. */
 export function scrollToHash(hash) {
   const target = hash === '#top' ? null : document.querySelector(hash)
@@ -36,6 +59,7 @@ export function scrollToHash(hash) {
   // Sur mobile, le menu ouvert se referme en même temps : on retire sa hauteur pour arriver au bon endroit.
   const drawer = document.getElementById('drawer')?.offsetHeight || 0
   const top = target ? target.getBoundingClientRect().top + window.scrollY - 80 - drawer : 0
-  window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
+  if (lenis) lenis.scrollTo(top, { duration: 1.2 })
+  else window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
   return true
 }

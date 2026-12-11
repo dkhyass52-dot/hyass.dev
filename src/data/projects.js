@@ -1,18 +1,24 @@
+import divineCover from '../assets/projects/divine-cover.webp'
+import divineDesktop from '../assets/projects/divine-desktop.webp'
+import divineMobile from '../assets/projects/divine-mobile.webp'
+import pyrexCover from '../assets/projects/pyrex-cover.webp'
+import pyrexDesktop from '../assets/projects/pyrex-desktop.webp'
+import pyrexMobile from '../assets/projects/pyrex-mobile.webp'
+import aximeCover from '../assets/projects/axime-cover.webp'
+import aximeDesktop from '../assets/projects/axime-desktop.webp'
+import aximeMobile from '../assets/projects/axime-mobile.webp'
+import novaframeCover from '../assets/projects/novaframe-cover.webp'
+import novaframeDesktop from '../assets/projects/novaframe-desktop.webp'
+import novaframeMobile from '../assets/projects/novaframe-mobile.webp'
 import apaiCover from '../assets/projects/apai-cover.webp'
 import apaiDesktop from '../assets/projects/apai-desktop.webp'
 import apaiMobile from '../assets/projects/apai-mobile.webp'
 import tchaibouCover from '../assets/projects/tchaibou-cover.webp'
 import tchaibouDesktop from '../assets/projects/tchaibou-desktop.webp'
 import tchaibouMobile from '../assets/projects/tchaibou-mobile.webp'
-import seguroCover from '../assets/projects/seguro-cover.webp'
-import seguroDesktop from '../assets/projects/seguro-desktop.webp'
-import seguroMobile from '../assets/projects/seguro-mobile.webp'
 import cermaCover from '../assets/projects/cerma-cover.webp'
 import cermaDesktop from '../assets/projects/cerma-desktop.webp'
 import cermaMobile from '../assets/projects/cerma-mobile.webp'
-import portfolioCover from '../assets/projects/portfolio-cover.webp'
-import portfolioDesktop from '../assets/projects/portfolio-desktop.webp'
-import portfolioMobile from '../assets/projects/portfolio-mobile.webp'
 
 /*
  * Les projets affichés dans la section « Projets », dans l'ordre (le premier est ouvert au départ).
@@ -31,6 +37,62 @@ import portfolioMobile from '../assets/projects/portfolio-mobile.webp'
  */
 
 export const projects = [
+  {
+    slug: 'axime',
+    color: '#0E4A36',
+    name: 'Aximɛ',
+    kind: 'Plateforme de livraison',
+    stack: ['Laravel', 'React', 'MySQL'],
+    description:
+      "« Au marché » en fon. Une plateforme de livraison multi-boutiques à Cotonou : restaurants, marchés, supérettes et boutiques de mode réunis au même endroit, paiement en espèces à la livraison et suivi de la commande en direct. Quatre espaces distincts (client, boutique, livreur, administration) et des e-mails envoyés à chaque étape. Projet présenté au programme NEXT IMPACT de Sèmè City.",
+    image: aximeCover,
+    pages: { desktop: aximeDesktop, mobile: aximeMobile },
+    demo: 'https://axime.onrender.com',
+    live: true,
+    github: '',
+  },
+  {
+    slug: 'novaframe',
+    color: '#C8961A',
+    name: 'NovaFrame',
+    kind: 'SaaS · vidéo',
+    stack: ['Laravel', 'React', 'Inertia', 'MySQL'],
+    description:
+      "Un service en ligne de publicités vidéo pour les commerçants. Le client choisit un style, envoie ses photos et paie en Mobile Money ou par carte : sa vidéo est livrée en 2 heures dans son espace client. Parcours de commande guidé, paiement en ligne, administration et suivi des commandes.",
+    image: novaframeCover,
+    pages: { desktop: novaframeDesktop, mobile: novaframeMobile },
+    demo: 'https://novaframe.click',
+    live: true,
+    github: null,
+  },
+  {
+    slug: 'pyrex-apple',
+    color: '#C9A227',
+    name: 'Pyrex Apple',
+    kind: 'Boutique en ligne',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    description:
+      "La boutique en ligne de Pyrex Apple à Zongo (Cotonou) : iPhone, MacBook et Samsung Galaxy neufs ou reconditionnés. Catalogue par catégorie, estimation de la reprise de l'ancien téléphone, appareils testés devant le client et commande directe sur WhatsApp.",
+    image: pyrexCover,
+    pages: { desktop: pyrexDesktop, mobile: pyrexMobile },
+    demo: 'https://pyrex-apple.vercel.app',
+    live: true,
+    github: null,
+  },
+  {
+    slug: 'divine-esthetique',
+    color: '#8A6D3B',
+    name: 'Divine Esthétique',
+    kind: 'Site vitrine',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    description:
+      "Le site d'un institut de beauté à Abomey-Calavi : soins du visage, massages, gommage, pédicure, manucure et épilation, avec la carte des tarifs, des rituels combinés et une galerie de l'institut. Un design doux et élégant, et la prise de rendez-vous directe sur WhatsApp.",
+    image: divineCover,
+    pages: { desktop: divineDesktop, mobile: divineMobile },
+    demo: 'https://divine-esthetique.vercel.app',
+    live: true,
+    github: null,
+  },
   {
     slug: 'apai-benin',
     color: '#2C5AA0',
@@ -73,31 +135,6 @@ export const projects = [
     live: true,
     github: null,
   },
-  {
-    slug: 'hotel-seguro',
-    color: '#1F7A62',
-    name: 'Hotel Seguro',
-    kind: 'Application web',
-    stack: ['PHP', 'Tailwind CSS'],
-    description:
-      "Le site d'un hôtel haut de gamme avec réservation en ligne : recherche de disponibilités par dates et par chambre, présentation des chambres et suites, services et avis clients. Un espace d'administration permet de tout gérer : chambres, réservations et contenu du site.",
-    image: seguroCover,
-    pages: { desktop: seguroDesktop, mobile: seguroMobile },
-    demo: null, // projet en local, pas encore en ligne
-    github: '',
-  },
-  {
-    slug: 'portfolio',
-    color: '#6E4BF2',
-    name: 'Portfolio',
-    kind: 'Site personnel',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'GSAP'],
-    description:
-      "Le site que vous êtes en train de visiter. Un portfolio éditorial et coloré construit avec React, Vite et Tailwind CSS : animations au défilement avec GSAP, mode clair et mode sombre, projets présentés dans des maquettes qui défilent et formulaire de contact.",
-    image: portfolioCover,
-    pages: { desktop: portfolioDesktop, mobile: portfolioMobile },
-    demo: 'https://hyass-dev.vercel.app',
-    live: true,
-    github: 'https://github.com/dkhyass52-dot/hyass.dev',
-  },
+
+
 ]

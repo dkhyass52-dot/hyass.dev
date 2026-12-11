@@ -12,28 +12,32 @@ export const site = {
   location: 'Abomey-Calavi, Bénin',
   timeZone: 'Africa/Porto-Novo', // pour l'heure affichée dans le pied de page
   email: 'dkhyass52@gmail.com',
-  phone: '+229 01 52 85 25 93',
+  phone: '+229 01 59 95 17 08',
   responseTime: 'Je lis chaque message et je réponds sous 24\u00a0h.',
+
+  // Formulaire de contact (Web3Forms, gratuit) : clé d'accès reçue par e-mail sur https://web3forms.com
+  // Cette clé peut être publique : elle sert seulement à envoyer les messages vers ta boîte mail.
+  // Vide = le bouton « Envoyer » ouvre l'application e-mail du visiteur.
+  web3formsKey: '90e2032e-7a9f-472c-8dc1-a43ac6d6469e',
 
   // Un lien vide ('') est masqué sur le site en ligne.
   // Pendant le développement (npm run dev), il reste visible et affiche un rappel.
   links: {
-    whatsapp: 'https://wa.me/2290152852593',
-    github: '',
+    whatsapp: 'https://wa.me/2290159951708',
+    github: 'https://github.com/dkhyass52-dot',
     linkedin: '',
-    cv: '', // ex. '/cv-hyacinthe-dossakpedji.pdf' (fichier placé dans public/)
+    cv: '/cv-hyacinthe-dossakpedji.pdf', // ex. '/cv-hyacinthe-dossakpedji.pdf' (fichier placé dans public/)
   },
 }
 
 // Titres des sections. Pour « Méthode » et « Contact », la 2e partie est mise en valeur (couleur ou surligneur).
 export const headings = {
   services: 'Ce que je peux faire pour vous',
-  projects: 'Quelques projets réalisés',
-  projectsNote: "cliquez sur un projet pour l'ouvrir",
+  projects: 'Réalisations récentes',
+  projectsNote: 'Cliquez sur un projet pour le découvrir',
   process: ['Comment on travaille', 'ensemble'],
   skills: 'Mes outils de travail',
   contact: ['Un projet en tête\u00a0?', 'Parlons-en.'],
-  contactNote: 'le plus rapide',
 }
 
 export const nav = [
@@ -53,80 +57,83 @@ export const hero = {
     { text: 'applications web', color: '#8FA8FF' },
     { text: 'e-commerces', color: '#FF7A4D' },
     { text: 'tableaux de bord', color: '#7FE0A8' },
+    { text: 'vidéos animées', color: '#C3B2FF' },
   ],
   circled: 'de A à Z.',
   intro:
-    "Je conçois l'interface, je développe le back-end et je mets votre projet en ligne. Mon objectif : des expériences numériques qui allient design, performance et simplicité d'utilisation.",
+    "Je conçois l'interface, je développe le back-end et je mets votre projet en ligne. Et pour le faire connaître, je réalise aussi vos vidéos en motion design.",
 }
 
-// Bandeaux croisés sous l'accueil : le bleu (devant) et le jaune (derrière).
+// Bandeaux croisés sous l'accueil : les logos des technologies défilent.
+// Le bleu (devant) et le jaune (derrière). Chaque nom doit avoir son logo dans src/components/TechLogo.jsx.
 export const bands = {
-  front: ['Sites vitrines', 'Applications web', 'E-commerce', 'Tableaux de bord', 'API & bases de données'],
-  back: ['Disponible pour vos projets', 'Freelance', 'React', 'Laravel', 'Abomey-Calavi', 'Bénin'],
+  front: ['React', 'Laravel', 'WordPress', 'Tailwind CSS', 'JavaScript', 'PHP', 'MySQL', 'WooCommerce'],
+  back: ['Git', 'GitHub', 'Vercel', 'Vite', 'GSAP', 'Inertia', 'Figma', 'Elementor', 'HTML5', 'CSS3', 'Bootstrap'],
 }
 
 export const about = {
-  note: 'en deux mots\u00a0↓',
-  // Chaque phrase : du texte simple, et { mark: '…', color: 'sun' | 'peach' | 'sky' | 'lilac' } pour le passage surligné.
-  statements: [
-    ['Passionné par le développement web, je conçois des applications ', { mark: 'modernes, performantes et intuitives.', color: 'sun' }],
-    ["Je travaille avec des entreprises et des particuliers, de la première idée jusqu'au ", { mark: 'déploiement.', color: 'peach' }],
-  ],
+  // La grande phrase en haut de la section (les mots s'allument au fil de la lecture).
+  statement:
+    "Développeur full stack et motion designer, je construis des sites et des applications qui servent vraiment l'activité de mes clients.",
   photoAlt: 'Hyacinthe Dossakpedji, chemise blanche, appuyé sur un comptoir',
-  status: 'Disponible pour vos projets',
-  role:
-    "Je m'occupe aussi bien de ce que vos visiteurs voient, l'interface, que de ce qui tourne derrière\u00a0: la logique, la base de données et la mise en ligne.",
-  // Les chiffres qui comptent depuis zéro quand la carte apparaît.
+  status: 'Disponible en freelance · sur place ou à distance',
+  // Les paragraphes de présentation.
+  bio: [
+    "Formé au développement web à EIG Bénin, j'ai fait mes armes chez SACOM Digital Agency, où j'ai conçu des sites pour de vrais clients\u00a0: une institution de microfinance, une marque de textile haut de gamme, une association professionnelle.",
+    "Aujourd'hui indépendant, j'accompagne commerces, PME et associations de la maquette à la mise en ligne\u00a0: interface, back-end, paiement, hébergement, et la vidéo qui fait connaître le projet.",
+  ],
+  // Les chiffres qui comptent depuis zéro quand ils apparaissent.
   stats: [
-    { value: 5, label: 'projets réalisés' },
-    { value: 1, label: 'seul interlocuteur' },
+    { value: 7, label: 'projets réalisés' },
+    { value: 1, label: 'seul interlocuteur, du début à la fin' },
     { value: 24, suffix: '\u00a0h', label: 'pour vous répondre' },
   ],
-  // `color` : la couleur de la pastille.
-  stack: [
-    { name: 'React', color: '#61DAFB' },
-    { name: 'Laravel', color: '#FF6A4D' },
-    { name: 'Tailwind CSS', color: '#38BDF8' },
-    { name: 'JavaScript', color: '#FFC83D' },
-    { name: 'PHP', color: '#A78BFA' },
-    { name: 'MySQL', color: '#7FE0A8' },
-    { name: 'Git', color: '#F2592A' },
+  // Le parcours, du plus récent au plus ancien.
+  path: [
+    { when: "Aujourd'hui", what: 'Développeur web & motion designer', where: 'Indépendant · Bénin et à distance' },
+    { when: 'Août – nov. 2026', what: 'Développeur web (stage)', where: 'SACOM Digital Agency · Abomey-Calavi' },
+    { when: 'Depuis oct. 2025', what: 'Formation en développement web', where: 'EIG Bénin' },
   ],
-  stackNote: 'Front-end · Back-end · Déploiement',
-  // `tone` : 'blue', 'orange' ou 'green'.
+  // Ma façon de travailler.
   values: [
-    { title: 'Interfaces responsives', text: 'Des écrans propres sur téléphone, tablette et ordinateur.', tone: 'blue' },
-    { title: 'Applications performantes', text: 'Des pages rapides et des données bien organisées.', tone: 'orange' },
-    { title: 'Code propre et maintenable', text: 'Un projet facile à reprendre et à faire évoluer.', tone: 'green' },
+    { title: 'Des interfaces soignées', text: 'Des écrans clairs et rapides, sur téléphone comme sur ordinateur.' },
+    { title: 'Une base technique solide', text: 'Des données bien organisées, un site sécurisé et prêt à grandir.' },
+    { title: 'Un code facile à reprendre', text: 'Un projet propre, documenté et simple à faire évoluer.' },
   ],
 }
 
-// `illustration` : 'front', 'back' ou 'ship' (dessins animés dans src/components/ServiceIllustrations.jsx).
-// `tone` : la couleur de la carte ('blue', 'orange' ou 'green').
+// Les offres de la section « Services », dans l'ordre.
+// - kicker   : la promesse en une ligne
+// - includes : ce qui est compris dans l'offre
+// - tags     : les technologies (avec leur logo, voir src/components/TechLogo.jsx)
 export const services = [
   {
-    illustration: 'front',
-    tone: 'blue',
-    label: 'Front-end',
-    title: 'Des interfaces claires et agréables',
-    text: "Création d'interfaces modernes, responsives et intuitives, qui offrent une bonne expérience à vos visiteurs.",
-    tags: ['React', 'Tailwind CSS', 'Bootstrap', 'JavaScript'],
+    title: 'Sites vitrines',
+    kicker: 'Être trouvé et inspirer confiance',
+    text: 'Un site clair et rapide qui présente votre activité, rassure vos visiteurs et les transforme en clients.',
+    includes: ['Design sur mesure, pensé pour le mobile', 'Référencement Google (SEO)', 'Bouton WhatsApp et formulaire de contact', 'Mise en ligne et nom de domaine'],
+    tags: ['WordPress', 'React', 'Tailwind CSS'],
   },
   {
-    illustration: 'back',
-    tone: 'orange',
-    label: 'Back-end',
-    title: "Une base solide derrière l'écran",
-    text: "Développement d'applications web avec une architecture fiable, sécurisée et évolutive\u00a0: comptes, commandes, réservations, tableaux de bord.",
-    tags: ['PHP', 'Laravel', 'MySQL'],
+    title: 'E-commerce',
+    kicker: 'Vendre en ligne, 24\u00a0h sur 24',
+    text: "Une boutique complète pour présenter vos produits et encaisser vos commandes, au Bénin comme à l'international.",
+    includes: ['Catalogue et fiches produits', 'Paiement Mobile Money et carte bancaire', 'Commandes WhatsApp et suivi des ventes', 'Prise en main de la boutique'],
+    tags: ['WooCommerce', 'WordPress', 'PHP'],
   },
   {
-    illustration: 'ship',
-    tone: 'green',
-    label: 'Déploiement',
-    title: 'Un site en ligne, rapide et visible',
-    text: 'Optimisation des performances, référencement (SEO) et mise en ligne de votre application.',
-    tags: ['Git', 'GitHub', 'Vercel'],
+    title: 'Applications web',
+    kicker: 'Gérer votre activité en ligne',
+    text: 'Plateformes et outils sur mesure\u00a0: comptes clients, réservations, livraisons, tableaux de bord. Une base solide, sécurisée et prête à grandir.',
+    includes: ['Analyse du besoin et cahier des charges', 'Espaces utilisateurs et administration', 'Paiement en ligne et e-mails automatiques', 'Hébergement et suivi après le lancement'],
+    tags: ['Laravel', 'React', 'MySQL'],
+  },
+  {
+    title: 'Vidéos motion design',
+    kicker: 'Faire connaître votre offre',
+    text: 'Des vidéos animées au format vertical pour TikTok, Reels et statut WhatsApp\u00a0: présenter un produit, lancer un site, annoncer une promotion.',
+    includes: ['Format 9:16, de 15 à 45 secondes', 'Textes animés, musique et logo', 'Retouches incluses', 'Livraison prête à publier'],
+    tags: ['TikTok & Reels', 'Statut WhatsApp'],
   },
 ]
 
@@ -149,5 +156,6 @@ export const projectTypes = [
   { value: 'Site vitrine', label: 'Site vitrine' },
   { value: 'Application web', label: 'Application web' },
   { value: 'E-commerce', label: 'E-commerce' },
+  { value: 'Vidéo motion design', label: 'Vidéo motion design' },
   { value: 'Autre', label: 'Autre chose' },
 ]
